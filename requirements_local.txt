@@ -6,3 +6,9 @@ Pillow
 matplotlib
 seaborn
 tqdm
+ultralytics
+onnx
+torch
+torchvision
+mediapipe
+opencv-contrib-python

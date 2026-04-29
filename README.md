@@ -12,9 +12,9 @@
 
 ### 🛠️ Core Technology Stack
 ![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.15-orange?style=for-the-badge&logo=tensorflow)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.2-EE4C2C?style=for-the-badge&logo=pytorch)
+![YOLOv8](https://img.shields.io/badge/YOLO-v8-00FFFF?style=for-the-badge)
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-Latest-green?style=for-the-badge&logo=google)
-![MLOps](https://img.shields.io/badge/MLOps-Driven-purple?style=for-the-badge)
 
 ---
 
@@ -22,7 +22,7 @@
 ```mermaid
 graph TD
     A[Raw Data] --> B{Preprocessing}
-    B --> C[EfficientNet-B0 Backbone]
+    B --> C[YOLOv8-Nano Backbone]
     B --> D[Landmark Heatmaps]
     C --> E(Latent Fusion)
     D --> E
@@ -38,11 +38,11 @@ graph TD
 ---
 
 ### 🔬 Operational Roadmap
-1.  **Infrastructure**: Automated environment setup and Google Drive synchronization.
-2.  **Benchmarking**: Systematic comparison between B0, MobileNetV2, and ResNet50.
-3.  **Tuning**: Hyper-parameter optimization (LR, Batch, Dropout) via Grid/Random Search.
-4.  **Explainability**: Grad-CAM activations to ensure the model focuses on relevant facial features.
-5.  **Ablation**: Scientific component analysis to quantify modular contributions.
+1.  **Infrastructure**: Automated environment setup with YOLOv8/Ultralytics integration.
+2.  **Benchmarking**: Systematic comparison between YOLOv8-Nano, Small, and Medium.
+3.  **Tuning**: Hyper-parameter optimization (Epochs, Imgsz, Augment) via Ultralytics Tuner.
+4.  **Explainability**: Grad-CAM/Layer visualizations to ensure focus on relevant facial features.
+5.  **Ablation**: Scientific component analysis of CSPDarknet feature extraction.
 
 ---
 

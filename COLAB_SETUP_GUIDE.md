@@ -8,7 +8,7 @@ Follow these steps to deploy the full **Research-Grade Neural Synergy Pipeline**
 
 1.  **Open Google Drive**: Navigate to [drive.google.com](https://drive.google.com).
 2.  **Create Root Folder**: Create a new folder named **`DL`** in your "My Drive".
-3.  **Upload Pre-Structured Folders**: Drag and drop the following folders from `d:\current project\DL` into `DL/`:
+3.  **Upload Pre-Structured Folders**: Drag and drop the following folders from `d:\current project\DL -YOLO` into `DL/`:
     *   `notebooks/` (Contains the 11 research scripts)
     *   `dataset/` (Place your training images here)
     *   `models/`, `logs/`, `outputs/`, `processed_data/` (Pre-created for pipeline use)
@@ -24,7 +24,7 @@ Open the notebooks in Colab in the following order:
 | 1 | `01_drive_setup.ipynb` | Environment init & folder verification. |
 | 2 | `02_data_preprocessing.ipynb` | Data cleaning & class balancing. |
 | 3 | `03_dataset_pipeline.ipynb` | High-speed `tf.data` configuration. |
-| 4 | `04_model_architectures_comparison.ipynb` | EfficientNet vs MobileNet vs ResNet benchmarking. |
+| 4 | `04_model_architectures_comparison.ipynb` | YOLOv8-Nano vs Small vs Medium benchmarking. |
 | 5 | `05_systematic_hyperparameter_tuning.ipynb` | Automated Grid Search (LR, BS, Dropout). |
 | 6 | `06_advanced_metrics_evaluation.ipynb` | 16+ Statistical Metrics (MCC, Kappa, etc.). |
 | 7 | `07_training_final_optimized_model.ipynb` | Final training of the "Champion Model". |
@@ -67,5 +67,5 @@ This script handles preprocessing, dataset building, and final training in one g
 ## ⚠️ Critical Research Warnings
 *   **GPU Usage**: Ensure **Runtime > Change runtime type > GPU** is selected for notebooks 04-09.
 *   **Sequential Dependencies**: Each notebook generates logs or models required by the next. **Do not skip notebooks.**
-*   **XAI Heatmaps**: If Grad-CAM heatmaps are blurry, try adjusting the `last_conv_layer_name` in Notebook 08 (e.g., `top_conv` for EfficientNet).
+*   **XAI Heatmaps**: If Grad-CAM heatmaps are blurry, try adjusting the `target_layer_idx` in Notebook 08 (e.g., `-2` for YOLOv8 classification backbones).
 

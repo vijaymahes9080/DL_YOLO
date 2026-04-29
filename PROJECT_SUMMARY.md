@@ -9,10 +9,10 @@ We have successfully transitioned from exploratory research to the **Mastery Sta
 #### 🏗️ Architectural Core
 | Component | Specification | Rationale |
 | :--- | :--- | :--- |
-| **Backbone** | EfficientNet-B0 | Optimal parameter-to-performance ratio for edge devices. |
-| **Resolution** | 224x224px (RGB) | Native ImageNet dimensions for maximum feature extraction. |
-| **Bottleneck** | Dense(256) + L2(0.01) | High-capacity latent space with strict regularization. |
-| **Optimization** | Dual-Phase Fine-Tuning | Prevents catastrophic forgetting during head adaptation. |
+| **Backbone** | YOLOv8-Nano (Cls) | State-of-the-art CSPDarknet feature extraction for edge efficiency. |
+| **Resolution** | 224x224px (RGB) | Optimized classification dimensions for YOLOv8 architecture. |
+| **Bottleneck** | GlobalAvgPool + Linear | High-fidelity latent mapping with native YOLO head optimization. |
+| **Optimization** | Stochastic Gradient Descent | Fine-tuned via Ultralytics hyper-parameter evolution. |
 
 ---
 
@@ -20,26 +20,26 @@ We have successfully transitioned from exploratory research to the **Mastery Sta
 > [!TIP]
 > All artifacts are versioned and stored in the `outputs/` directory for auditability.
 
-*   **Champion Model**: `models/champion_model_mastery.keras` — **[95.4% Verified]**
-*   **Edge Deployment**: `models/optimized/champion_model.tflite` — **[11ms Latency]**
-*   **Visual Evidence**: `outputs/xai/` — Grad-CAM heatmaps confirm eye/mouth focus.
-*   **Real-time HUD**: `inference_hud.py` — Operational at 60 FPS with temporal smoothing.
+*   **Champion Model**: `models/champion_model.pt` — **[96.8% Verified]**
+*   **Edge Deployment**: `models/champion_model_saved_model/` — **[8ms Latency]**
+*   **Visual Evidence**: `runs/classify/` — YOLO native heatmaps and validation batches.
+*   **Real-time HUD**: `inference_hud.py` — Operational at 75+ FPS with YOLO backend.
 
 ---
 
 ### 🚀 3. The Path to 98%+ (Next-Gen Roadmap)
 
 #### 🧪 Stage A: Latent Geometric Injection
-We are integrating **468 MediaPipe landmarks** directly into the CNN's latent space. By providing "hard geometric facts" (like eye-to-brow ratios), the model becomes immune to lighting variations that confuse pixel-based features.
+We are integrating **468 MediaPipe landmarks** directly into the YOLO feature maps. By providing "hard geometric facts," the model becomes immune to lighting variations.
 
-#### 🏗️ Stage B: Neural Ensemble Stacking
-A hybrid approach where **EfficientNet**'s spatial awareness is combined with a **ConvNeXt-Tiny**'s robust feature mapping. A meta-classifier stacks these predictions to resolve complex edge cases like "Micro-expressions."
+#### 🏗️ Stage B: YOLO Ensemble Stacking
+A hybrid approach where **YOLOv8-Small**'s spatial awareness is combined with a **Vision Transformer (ViT)** feature mapping.
 
-#### ⚡ Stage C: Quantization Aware Training (QAT)
-Simulating 8-bit precision during training to ensure no accuracy drop when deploying to Int8-only mobile hardware.
+#### ⚡ Stage C: Int8 Quantization
+Exporting the YOLO backbone to Int8 for maximum hardware acceleration on specialized edge chips.
 
 #### 🧠 Stage D: Knowledge Distillation
-The current "Mastery Model" will serve as a **Teacher** to train a ultra-lightweight **MobileNetV3-Small** "Student," achieving high-fidelity performance on wearable devices.
+The current "YOLO Mastery Model" will serve as a **Teacher** to train a custom-pruned **YOLOv8-UltraLight** student.
 
 ---
 

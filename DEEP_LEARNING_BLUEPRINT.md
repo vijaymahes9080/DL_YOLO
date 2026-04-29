@@ -14,7 +14,7 @@ To achieve an unprecedented **Mastery State** by fusing **Appearance Features** 
 
 #### 1.1 Spatial Attention via Landmark Heatmaps
 *   **The Insight**: Standard coordinate injection lacks spatial context.
-*   **The Implementation**: A secondary stream generates **Gaussian Heatmaps** (64x64) around 68 facial landmarks. These act as an "Attention Mask," multiplying with CNN intermediate feature maps to force focus on high-entropy regions (mouth, brow, eyes).
+*   **The Implementation**: A secondary stream generates **Gaussian Heatmaps** (64x64) around 68 facial landmarks. These act as an "Attention Mask," multiplying with YOLO intermediate feature maps (e.g., from Layer 15/22) to force focus on high-entropy regions (mouth, brow, eyes).
 
 #### 1.2 Meta-Classifier Ensemble (Post-Softmax)
 *   **The Insight**: Softmax is often overconfident on boundary cases.
@@ -35,11 +35,11 @@ To achieve an unprecedented **Mastery State** by fusing **Appearance Features** 
 
 #### 2.2 Neural Synergy Architecture
 ```python
-# Conceptual Synergy Layer
-def synergy_block(cnn_features, landmark_heatmaps):
-    # Apply spatial attention
-    attention = Conv2D(filters=1, kernel_size=3, activation='sigmoid')(landmark_heatmaps)
-    synergy = Multiply()([cnn_features, attention])
+# Conceptual Synergy Layer (YOLOv8)
+def synergy_block(yolo_features, landmark_heatmaps):
+    # Apply spatial attention to YOLO CSPDarknet outputs
+    attention = Conv2D(filters=yolo_features.shape[-1], kernel_size=3, activation='sigmoid')(landmark_heatmaps)
+    synergy = Multiply()([yolo_features, attention])
     return synergy
 ```
 
