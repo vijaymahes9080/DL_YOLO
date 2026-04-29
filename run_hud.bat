@@ -23,9 +23,9 @@ if %errorlevel% neq 0 (
 )
 
 :: Check for model
-if not exist "models\optimized\champion_model.tflite" (
-    echo [ERROR] Optimized TFLite model not found.
-    echo Expected path: models\optimized\champion_model.tflite
+if not exist "models\champion_model.pt" (
+    echo [ERROR] YOLOv8 model not found.
+    echo Expected path: models\champion_model.pt
     echo Please run the training pipeline first.
     echo.
     pause
@@ -45,7 +45,7 @@ if %errorlevel% neq 0 (
     echo.
     echo Potential issues:
     echo 1. Camera is already in use by another app.
-    echo 2. Missing dependencies (Run: pip install opencv-python tensorflow numpy).
+    echo 2. Missing dependencies (Run: pip install opencv-python ultralytics torch numpy).
     echo 3. Model file is corrupted.
     echo.
     pause

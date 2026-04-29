@@ -25,7 +25,10 @@ goto MENU
 
 :TRAINING
 echo.
-echo [!] STARTING HIGH-FIDELITY TRAINING...
+echo [!] PERFORMING PRE-FLIGHT HARDWARE VERIFICATION...
+python -c "import torch; print(f'>>> CUDA AVAILABLE: {torch.cuda.is_available()}'); print(f'>>> DEVICE COUNT: {torch.cuda.device_count()}')"
+echo [!] STARTING HIGH-FIDELITY TRAINING (Mastery Phase)...
+SET TF_ENABLE_ONEDNN_OPTS=0
 python train_local.py
 pause
 goto MENU
